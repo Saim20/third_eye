@@ -81,6 +81,16 @@ class _ReportsViewState extends State<ReportsView> {
             ),
           ),
         ),
+        Padding(
+          padding: edgeInsets,
+          child: TextFieldButton(
+            onTap: () {
+              launchUrl(Uri.parse(
+                  'https://drive.google.com/drive/folders/1B0f0xAy-4m1L-Gcz1ROAdT9Me0K0l8lN'));
+            },
+            label: 'Voucher',
+          ),
+        ),
         const Padding(
           padding: EdgeInsets.only(top: 10),
           child: SectionHeader(title: 'Reports'),

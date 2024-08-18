@@ -55,7 +55,7 @@ class _NavState extends State<Nav> {
                 // * Check if user is not logged in
                 if (!authController.loggedIn) {
                   return SizedBox(
-                    width: screenWidth(context) / 3,
+                    width: screenWidth(context) * .2,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 40, vertical: 50),
@@ -74,7 +74,7 @@ class _NavState extends State<Nav> {
                             'your business growth with',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 20,
+                              fontSize: 40,
                               fontWeight: FontWeight.w300,
                             ),
                           ),

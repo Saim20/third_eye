@@ -146,11 +146,15 @@ class DataController with ChangeNotifier {
 
   Future<String> getReportUrl(String name, String month) async {
     try {
-      _store.collection('reports').doc('$name-$month').get().then((value) {
-        if (value.exists) {
-          return value.data()!['url'];
-        }
-      });
+      final doc = await _store
+          .collection(authController.user!.company!)
+          .doc('data')
+          .collection('reports')
+          .doc('$name-$month')
+          .get();
+      if (doc.exists) {
+        return doc.data()!['url'];
+      }
       return '';
     } catch (e) {
       log(e.toString());
